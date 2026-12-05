@@ -1,0 +1,58 @@
+# Páginas legales para Meta for Developers
+
+Sitio estático con los tres documentos que pide el App Dashboard de Meta antes de publicar una app:
+
+| Documento | Archivo | Campo en Meta |
+|---|---|---|
+| Política de Privacidad | `privacidad.html` | Privacy Policy URL |
+| Términos del Servicio | `terminos.html` | Terms of Service URL |
+| Eliminación de datos | `eliminar-datos.html` | User Data Deletion / Data Deletion Instructions URL |
+
+`index.html` es el índice que enlaza los tres.
+
+## Personalizar
+
+Los textos son genéricos: no mencionan una marca ni un producto. Antes de usar el sitio, reemplazá el correo de contacto:
+
+```powershell
+Get-ChildItem -Filter *.html | ForEach-Object {
+  (Get-Content $_.FullName -Raw).Replace('contacto@tu-dominio.com', 'TU-EMAIL-REAL') |
+    Set-Content $_.FullName -NoNewline
+}
+```
+
+Después ajustá lo que no aplique a tu caso:
+
+- `privacidad.html` §6: proveedores que realmente usás (hosting, email, analítica, pagos).
+- `privacidad.html` §8: plazos de conservación según tu operación.
+- `terminos.html` §8 y §10: condiciones comerciales y de reembolso.
+- `terminos.html` §16: ley y jurisdicción aplicables.
+
+Los documentos son una base razonable, no asesoramiento legal. Si operás en varias jurisdicciones o tratás datos sensibles, hacelos revisar por un profesional.
+
+## Publicar en GitHub Pages
+
+El sitio ya está servido desde la rama `main`, carpeta raíz (`/`). Para republicar después de un cambio:
+
+```bash
+git add -A
+git commit -m "docs: update legal pages"
+git push
+```
+
+GitHub Pages tarda hasta 10 minutos en reflejar el cambio.
+
+## Estructura
+
+```
+.
+├── index.html
+├── privacidad.html
+├── terminos.html
+├── eliminar-datos.html
+├── assets/
+│   └── styles.css
+└── .nojekyll
+```
+
+Sin dependencias, sin build, sin JavaScript. Cualquier hosting estático sirve (Netlify, Cloudflare Pages, Vercel) si más adelante querés moverlo.
