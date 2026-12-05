@@ -23,6 +23,10 @@ Después ajustá lo que no aplique a tu caso:
 
 Los documentos son una base razonable, no asesoramiento legal. Si operás en varias jurisdicciones o tratás datos sensibles, hacelos revisar por un profesional.
 
+## Ícono de la app
+
+`app-icon.png` es el ícono que Meta exige en **Settings → Basic → App Icon**: 1024×1024 px, PNG, fondo oscuro a sangre, sin marcas ni logos de Meta. Se sube arrastrando el archivo en el App Dashboard, no por URL.
+
 ## Publicar en GitHub Pages
 
 El sitio ya está servido desde la rama `main`, carpeta raíz (`/`). Para republicar después de un cambio:
@@ -43,6 +47,7 @@ GitHub Pages tarda hasta 10 minutos en reflejar el cambio.
 ├── privacidad.html
 ├── terminos.html
 ├── eliminar-datos.html
+├── app-icon.png
 ├── assets/
 │   └── styles.css
 └── .nojekyll
