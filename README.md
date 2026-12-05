@@ -12,14 +12,7 @@ Sitio estático con los tres documentos que pide el App Dashboard de Meta antes 
 
 ## Personalizar
 
-Los textos son genéricos: no mencionan una marca ni un producto. Antes de usar el sitio, reemplazá el correo de contacto:
-
-```powershell
-Get-ChildItem -Filter *.html | ForEach-Object {
-  (Get-Content $_.FullName -Raw).Replace('contacto@tu-dominio.com', 'TU-EMAIL-REAL') |
-    Set-Content $_.FullName -NoNewline
-}
-```
+Los textos son genéricos: no mencionan una marca ni un producto. El correo de contacto ya está configurado como `tifloleo@gmail.com` en los cuatro archivos HTML. Si cambia, reemplazalo preservando UTF-8 (PowerShell 5.1 `Set-Content` escribe ANSI y rompe los acentos; usá `[IO.File]::WriteAllText` con `UTF8Encoding($false)`).
 
 Después ajustá lo que no aplique a tu caso:
 
